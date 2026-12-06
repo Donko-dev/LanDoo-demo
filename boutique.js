@@ -1,0 +1,16 @@
+/* Boutique LanDoo : catalogue, panier, paiement. Données dans window.LD. */
+(function(){var L=window.LD,cart=[],cur='USD',$=function(i){return document.getElementById(i)};
+function pr(p){var v=cur=='EUR'?p.eur:p.usd;if(!v)v=cur=='EUR'?p.usd/L.taux:p.eur*L.taux;return Math.round(v*100)/100}
+function f(n){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:cur}).format(n)}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function draw(){$('grille').innerHTML=L.produits.map(function(p,i){return '<article class="prod"><img src="'+esc(p.img)+'" alt="'+esc(p.nom)+'"><h3>'+esc(p.nom)+'</h3><p class="mini">'+esc(p.desc||'')+'</p><p class="mini">Impression sur demande - Pas de stock - Produit premium LanDoo</p><p class="prix">'+f(pr(p))+'</p><select id="v'+i+'" aria-label="Taille ou couleur">'+p.variants.map(function(v,j){return '<option value="'+j+'">'+esc(v.label)+'</option>'}).join('')+'</select><button class="btn" data-i="'+i+'">Ajouter au panier</button></article>'}).join('');
+ [].forEach.call(document.querySelectorAll('.prod .btn'),function(b){b.onclick=function(){var i=+b.dataset.i,j=+$('v'+i).value,k=cart.filter(function(c){return c.i==i&&c.j==j})[0];k?k.q++:cart.push({i:i,j:j,q:1});panier()}})}
+function panier(){var t=0,n=0;$('lignes').innerHTML=cart.map(function(c,x){var p=L.produits[c.i];t+=pr(p)*c.q;n+=c.q;return '<li>'+esc(p.nom)+' - '+esc(p.variants[c.j].label)+' × '+c.q+' <b>'+f(pr(p)*c.q)+'</b> <button class="x" data-x="'+x+'" aria-label="Retirer">×</button></li>'}).join('');
+ $('total').textContent=f(t);$('nb').textContent=n;$('barre').hidden=!n;[].forEach.call(document.querySelectorAll('.x'),function(b){b.onclick=function(){cart.splice(+b.dataset.x,1);panier()}})}
+$('devise').onchange=function(){cur=this.value;draw();panier()};
+var LB={mobile:'Mobile Money',carte:'Carte bancaire',crypto:'Crypto',carte2:'Carte bancaire internationale',ligne:'Paiement en ligne'};
+$('payer').onclick=function(){if(!L.moyens.length){alert('Le paiement sera bientôt disponible.');return}$('moyens').innerHTML='<legend>Moyen de paiement</legend>'+L.moyens.map(function(k,i){return '<label><input type="radio" name="moyen" value="'+k+'"'+(i?'':' checked')+'> '+LB[k]+'</label>'}).join('');$('dlg').showModal()};
+$('fermer').onclick=function(){$('dlg').close()};
+$('frm').onsubmit=function(e){e.preventDefault();var o=Object.fromEntries(new FormData(this));var moyen=o.moyen;delete o.moyen;var go=this.querySelector('.btn');if(L.demo){alert('Paiement démo : aucun paiement réel n’est effectué.');return}
+ go.disabled=true;fetch('checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cur:cur,moyen:moyen,client:o,items:cart.map(function(c){return{p:L.produits[c.i].id,v:c.j,q:c.q}})})}).then(function(r){return r.json()}).then(function(r){if(r.kind=='redirect')location=r.url;else if(r.kind=='widget'){var s=document.createElement('script');s.src=r.src;s.onload=function(){$('dlg').close();window[r.fn](r.cfg);go.disabled=false};document.head.appendChild(s)}else{alert(r.erreur||'Paiement indisponible');go.disabled=false}}).catch(function(){alert('Erreur réseau');go.disabled=false})};
+draw();panier();})();

@@ -1,0 +1,87 @@
+{
+  "brand": "LanDoo",
+  "creator": "Hassane DONKO",
+  "email": "empirecodehub@gmail.com",
+  "phone": "+2290196809106",
+  "created_at": "2026-12-05",
+  "location": "Cotonou, Bénin",
+  "creation_place": "Abomey-Calavi / Cotonou, Bénin",
+  "description": "LanDoo, mot têm (kotokoli) : le créateur, le faiseur, l'artisan. Symbole de deux boucles entrelacées, logo vertical symbole + texte.",
+  "assets": [
+    {
+      "file": "landoo-logo-blanc-sur-noir.png",
+      "sha256": "64c50ec9852f76bba6ac6d364e5f48eced52112c23eee5a19963058151c398c7"
+    },
+    {
+      "file": "landoo-logo-bleu.png",
+      "sha256": "dd49da0312a452c53087af7371997dc70d8fb01fd6604bb87c26598a975c0c50"
+    },
+    {
+      "file": "landoo-logo-horizontal-bleu.png",
+      "sha256": "09a5ae2fcbe5577d3fb10c9cb082e5997b6637b4a5718a324c8ce34092df6380"
+    },
+    {
+      "file": "landoo-logo-horizontal-noir.png",
+      "sha256": "29f2667d37a3efa04bc27ead6e8626926fb70c89ed1a1fdf49ce56b8f5c2a3d2"
+    },
+    {
+      "file": "landoo-logo-noir.png",
+      "sha256": "e5cda00d1281c6b2507214bcefc039657d03033bb985ffa15609a9f82ea2974e"
+    },
+    {
+      "file": "landoo-logo-or.png",
+      "sha256": "16f05e0cd724a8ff16e49fec4c2b871e9a69f844830e020fc510c4925a6ad3cf"
+    },
+    {
+      "file": "landoo-logo-vert.png",
+      "sha256": "55038ce2a13b4d5177aadac706193498bf50f8163d24e39fe013140ed20977a3"
+    },
+    {
+      "file": "landoo-symbole-blanc-sur-noir.png",
+      "sha256": "1e51acb5775a2f8966425b796ebf09fd664e9fd7287710d36ccbfd5f3c9fb3c6"
+    },
+    {
+      "file": "landoo-symbole-bleu-clair.png",
+      "sha256": "6e84ad79ca9b284e7d377fcc8527450b0e78bb7acad092fbe19adbfb6309e617"
+    },
+    {
+      "file": "landoo-symbole-noir.png",
+      "sha256": "19561211273608f02c5d61a0c0de5a72748f43f136bbc199197ca4d7fe5be1ed"
+    },
+    {
+      "file": "landoo-symbole-or-sur-noir.png",
+      "sha256": "5837dea81f581766e035540d0139d325dfc57721d182db4bb5c5ef55a815957b"
+    },
+    {
+      "file": "landoo-symbole-orange-sur-noir.png",
+      "sha256": "09d7c5685ce861a1f83995a826ef551ccb8f076253415fe1d62b663f1b0c8204"
+    },
+    {
+      "file": "landoo-symbole-rouge.png",
+      "sha256": "5716e09260b3d79f17f71589982840cd462548a5c6e10d2bf16a5e528362d2dd"
+    },
+    {
+      "file": "landoo-symbole-vert.png",
+      "sha256": "35a1fb36a213a69d65ba50e0afface835c01099f49058d84271e91c2fcde70cf"
+    },
+    {
+      "file": "landoo-symbole-violet.png",
+      "sha256": "a6c15e019344284e3be1cd8945b4367ab1cf60bccdab420a7504d73284b3c25f"
+    }
+  ],
+  "colors": {
+    "vert": "#41a555",
+    "noir": "#1E1E1E",
+    "blanc": "#FFFFFF",
+    "or": "#D4AF37",
+    "bleu": "#016db6"
+  },
+  "ownership_statement": "Hassane DONKO déclare être le créateur de la marque LanDoo, créée le 05/12/2026 à Abomey-Calavi / Cotonou, Bénin. Le symbole et les logos ont été générés avec Meta AI à partir de ses instructions, puis sélectionnés et adoptés par lui.",
+  "copyright": "Copyright (c) 2026 Hassane DONKO - LanDoo. Tous droits réservés.",
+  "version": "1.0.0",
+  "primary_logo": "landoo-logo-or.png",
+  "primary_colors": {
+    "or": "#D4AF37",
+    "noir": "#000000"
+  }
+}

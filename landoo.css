@@ -1,0 +1,17 @@
+:root{--vert:#41A555;--foret:#12301B;--menthe:#EEF6F0;--or:#D4AF37;--noir:#111;--texte:#1B2A20;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 "Segoe UI",Trebuchet MS,Arial,sans-serif;color:var(--texte);background:#fff}
+img{max-width:100%;display:block}a{color:var(--foret)}h1,h2,h3{font-family:Georgia,serif;line-height:1.15;color:var(--foret)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid #2a2a2a}nav .wrap{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;padding:10px 22px}
+nav img{height:30px;margin-right:auto}nav a{text-decoration:none;font-size:.95rem;color:var(--or)}
+.haut{background:#000;color:#e9e4d3;padding:40px 0}.haut h1{color:var(--or);margin:0 0 8px;font-size:clamp(2rem,6vw,3.4rem)}
+.notice{background:var(--menthe);padding:12px 0;font-size:.95rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding:34px 0 120px}
+.prod{border:1px solid #d6e3da;border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.prod img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;background:#000}.prod h3{margin:6px 0 0}.mini{font-size:.85rem;margin:0;color:#4a5c50}.prix{font-weight:700;font-size:1.2rem;margin:4px 0}
+select,input,textarea{font:inherit;padding:8px;border:1px solid #9bb;border-radius:4px;width:100%}
+.btn{background:var(--or);color:#000;border:0;padding:11px 14px;font:inherit;font-weight:700;border-radius:4px;cursor:pointer}.btn:focus-visible{outline:3px solid var(--foret)}
+#barre{position:fixed;left:0;right:0;bottom:0;background:#000;color:#fff;padding:12px 22px;z-index:6}#barre ul{margin:0 0 8px;padding:0;list-style:none;max-height:28vh;overflow:auto;font-size:.9rem}
+#barre .x{background:none;border:0;color:var(--or);font-size:1.2rem;cursor:pointer}#barre .tot{display:flex;gap:14px;align-items:center;justify-content:space-between}
+footer{background:var(--foret);color:#e6f1e9;padding:30px 0}footer a{color:#fff}
+dialog{border:0;border-radius:8px;max-width:440px;width:92%;padding:20px}dialog::backdrop{background:rgba(0,0,0,.7)}dialog form{display:flex;flex-direction:column;gap:8px}fieldset{border:1px solid #9bb;border-radius:4px}fieldset label{display:block;padding:3px 0}fieldset input{width:auto}

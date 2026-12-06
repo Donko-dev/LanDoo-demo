@@ -1,0 +1,8 @@
+/* Protection : dissuade la copie, le glisser-déposer, l'impression et la capture */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+img{pointer-events:none;-webkit-user-drag:none;user-drag:none}
+.masque header,.masque main,.masque footer,.masque nav{filter:blur(28px);transition:none}
+@media print{html,body{display:none!important}}
+#filigrane{position:fixed;inset:0;z-index:2147483647;pointer-events:none}
+
+input,textarea{-webkit-user-select:text;user-select:text}

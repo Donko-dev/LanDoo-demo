@@ -1,0 +1,55 @@
+LanDoo - Signature numérique (empreintes SHA256)
+Auteur : Hassane DONKO | empirecodehub@gmail.com | +2290196809106
+Date de création : 05 décembre 2026 | Cotonou / Abomey-Calavi, Bénin
+
+1) À QUOI ÇA SERT
+Une empreinte SHA256 est le "code-barres" unique d'un fichier. Si 1 pixel change,
+le hash change entièrement : cela prouve que le fichier est bien l'original.
+
+2) GÉNÉRER LES EMPREINTES
+Ouvrez un terminal dans le dossier des fichiers (tout est à plat), puis :
+
+  Linux / macOS :
+    sha256sum landoo-symbole-vert.png
+    sha256sum landoo-logo-vert.png
+    sha256sum landoo-logo-noir.png
+    sha256sum landoo-logo-or.png
+    sha256sum landoo-logo-bleu.png
+
+  Windows (PowerShell) :
+    Get-FileHash landoo-symbole-vert.png -Algorithm SHA256
+
+3) EMPREINTES DES FICHIERS DE CE DÉPÔT PUBLIC (calculées à la création du ZIP)
+Note : les images publiques sont des versions web basse définition avec filigrane.
+Les originaux haute définition restent dans le dépôt privé, avec leurs propres empreintes.
+Format : <hash SHA256>  <nom du fichier>
+
+64c50ec9852f76bba6ac6d364e5f48eced52112c23eee5a19963058151c398c7  landoo-logo-blanc-sur-noir.png
+dd49da0312a452c53087af7371997dc70d8fb01fd6604bb87c26598a975c0c50  landoo-logo-bleu.png
+09a5ae2fcbe5577d3fb10c9cb082e5997b6637b4a5718a324c8ce34092df6380  landoo-logo-horizontal-bleu.png
+29f2667d37a3efa04bc27ead6e8626926fb70c89ed1a1fdf49ce56b8f5c2a3d2  landoo-logo-horizontal-noir.png
+e5cda00d1281c6b2507214bcefc039657d03033bb985ffa15609a9f82ea2974e  landoo-logo-noir.png
+16f05e0cd724a8ff16e49fec4c2b871e9a69f844830e020fc510c4925a6ad3cf  landoo-logo-or.png
+55038ce2a13b4d5177aadac706193498bf50f8163d24e39fe013140ed20977a3  landoo-logo-vert.png
+1e51acb5775a2f8966425b796ebf09fd664e9fd7287710d36ccbfd5f3c9fb3c6  landoo-symbole-blanc-sur-noir.png
+6e84ad79ca9b284e7d377fcc8527450b0e78bb7acad092fbe19adbfb6309e617  landoo-symbole-bleu-clair.png
+19561211273608f02c5d61a0c0de5a72748f43f136bbc199197ca4d7fe5be1ed  landoo-symbole-noir.png
+5837dea81f581766e035540d0139d325dfc57721d182db4bb5c5ef55a815957b  landoo-symbole-or-sur-noir.png
+09d7c5685ce861a1f83995a826ef551ccb8f076253415fe1d62b663f1b0c8204  landoo-symbole-orange-sur-noir.png
+5716e09260b3d79f17f71589982840cd462548a5c6e10d2bf16a5e528362d2dd  landoo-symbole-rouge.png
+35a1fb36a213a69d65ba50e0afface835c01099f49058d84271e91c2fcde70cf  landoo-symbole-vert.png
+a6c15e019344284e3be1cd8945b4367ab1cf60bccdab420a7504d73284b3c25f  landoo-symbole-violet.png
+de32474b596f28395eb4452fecccbf6c1a913595627efded346fa9bb49d16eb4  landoo-mockup-banniere-rouge.jpg
+395b1d15b200ee0c85363b56dfd3c4a41e9fab001d5986b37cd45aa3b0d9a6ff  landoo-mockup-casquette-or.jpg
+c6c78c12b65cdea597cfd80e89f2b707fd60b2e1ffd7366d6087dc9c00cdcdf0  landoo-mockup-casquette-vert.jpg
+59c6c0d7da6152ed4b5ec970ac0d5c7158726053e0402362019115b9059e1c6e  landoo-mockup-chaussure-blanche.jpg
+38a405b4dcd19aa96839e18b55cf936a1fc31fd427262d508bbbb0f89aed0cbf  landoo-mockup-tshirt-blanc.jpg
+cceb3489a3cdc8e10c098d9cd333788ccfa230bed783c30b2b55ba28915b97f5  landoo-mockup-tshirt-noir-vert.jpg
+
+4) VÉRIFIER
+Recalculez le hash d'un fichier et comparez-le à la liste ci-dessus. Identique = fichier non modifié.
+Si vous remplacez un fichier par votre propre original, recalculez et remplacez la ligne correspondante
+AVANT le premier commit. Exemple de format :
+  0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef  landoo-logo-vert.png
+
+Signé : Hassane DONKO, 05/12/2026, Cotonou, Bénin
