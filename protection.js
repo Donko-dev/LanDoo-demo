@@ -17,7 +17,7 @@
  d.addEventListener('visibilitychange',function(){d.hidden?hide():show()});
  window.addEventListener('beforeprint',hide);window.addEventListener('afterprint',show);
  var wmk=d.createElement('div');wmk.id='filigrane';
- var svg="<svg xmlns='http://www.w3.org/2000/svg' width='340' height='200'><text x='20' y='110' transform='rotate(-28 170 100)' font-family='Arial,sans-serif' font-size='21' font-weight='bold' fill='rgb(150,150,150)' fill-opacity='.38'>© LanDoo · Hassane DONKO</text></svg>";
+ var svg="<svg xmlns='http://www.w3.org/2000/svg' width='340' height='200'><text x='20' y='110' transform='rotate(-28 170 100)' font-family='Arial,sans-serif' font-size='21' font-weight='bold' fill='rgb(150,150,150)' fill-opacity='.16'>© LanDoo · Hassane DONKO</text></svg>";
  wmk.style.backgroundImage='url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")';
  b.appendChild(wmk);
  new MutationObserver(function(){if(!d.getElementById('filigrane')){hide();b.appendChild(wmk);setTimeout(show,300)}}).observe(b,{childList:true});
