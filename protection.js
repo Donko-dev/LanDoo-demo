@@ -13,7 +13,7 @@
  d.addEventListener('keyup',function(e){
   if((e.key||'').toLowerCase()==='printscreen'){try{navigator.clipboard.writeText(' ')}catch(x){}hide();setTimeout(show,1500);}
  });
- window.addEventListener('blur',hide);window.addEventListener('focus',show);
+ window.addEventListener('blur',function(){setTimeout(function(){var a=d.activeElement&&d.activeElement.tagName;if(!d.hasFocus()&&!/^(SELECT|INPUT|TEXTAREA|IFRAME)$/.test(a))hide()},200)});window.addEventListener('focus',show);
  d.addEventListener('visibilitychange',function(){d.hidden?hide():show()});
  window.addEventListener('beforeprint',hide);window.addEventListener('afterprint',show);
  var wmk=d.createElement('div');wmk.id='filigrane';
