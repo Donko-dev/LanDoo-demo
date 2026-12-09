@@ -1,5 +1,5 @@
 /* Boutique LanDoo : catalogue, fiche produit (galerie, couleurs, tailles), favoris, panier mémorisé, paiement sur le site. */
-(function(){var B=location.pathname.split('/').pop()||'boutique.php',L=window.LD,X=window.LDX,$=function(i){return document.getElementById(i)},cart=[],fav=[],q='',cat='',tri='',onlyfav=false,cp=null,sel={},LB={mobile:'Mobile Money',carte:'Carte bancaire',crypto:'Crypto',carte2:'Carte bancaire internationale',ligne:'Paiement en ligne'};
+document.addEventListener('DOMContentLoaded',function(){var B=location.pathname.split('/').pop()||'boutique.php',L=window.LD,X=window.LDX,$=function(i){return document.getElementById(i)},cart=[],fav=[],q='',cat='',tri='',onlyfav=false,cp=null,sel={},LB={mobile:'Mobile Money',carte:'Carte bancaire',crypto:'Crypto (autres monnaies)',cryptod:'Crypto (BTC, ETH, LTC, TRX, SOL, USDT)',carte2:'Carte bancaire internationale',ligne:'Paiement en ligne'};
 try{cart=JSON.parse(localStorage.getItem('ld_c')||'[]');fav=JSON.parse(localStorage.getItem('ld_f')||'[]')}catch(e){}
 function sv(){try{localStorage.setItem('ld_c',JSON.stringify(cart));localStorage.setItem('ld_f',JSON.stringify(fav))}catch(e){}}
 function P(id){return L.produits.filter(function(p){return p.id==id})[0]}
@@ -42,10 +42,12 @@ function maj(){var pa=$('frm').pays.value,s=pa?(L.liv[pa]!=null?L.liv[pa]:L.livd
  $('liv').textContent=s==null?'':X.t('livraison')+' : '+X.money(sh,pc)+' - '+X.t('total')+' : '+X.money(it+sh,pc);
  $('conv').textContent=(X.cur=='GBP'||X.cur=='XOF')?'Les prix sont affichés en '+(X.cur=='XOF'?'FCFA':'livres sterling')+' à titre indicatif. Votre paiement est converti automatiquement en '+(pc=='EUR'?'euros':'dollars US')+'.':''}
 $('frm').pays.onchange=maj;
-$('payer').onclick=function(){if(!L.moyens.length){alert('Le paiement sera bientôt disponible.');return}$('moyens').innerHTML='<legend>Moyen de paiement</legend>'+L.moyens.map(function(k,i){return '<label><input type="radio" name="moyen" value="'+k+'"'+(i?'':' checked')+'> '+LB[k]+'</label>'}).join('');maj();$('dlg').showModal()};
+$('payer').onclick=function(){if(!L.moyens.length){alert('Le paiement sera bientôt disponible.');return}$('moyens').innerHTML='<legend>Moyen de paiement</legend>'+L.moyens.map(function(k,i){return '<label><input type="radio" name="moyen" value="'+k+'"'+(i?'':' checked')+'> '+LB[k]+'</label>'}).join('');$('coin').innerHTML=Object.keys(L.coins||{}).map(function(k){return '<option value="'+k+'">'+esc(L.coins[k])+'</option>'}).join('');cb();maj();$('dlg').showModal()};
+function cb(){var r=document.querySelector('#frm input[name=moyen]:checked');$('coinbox').hidden=!(r&&r.value=='cryptod')}
+$('moyens').addEventListener('change',cb);
 $('fermer').onclick=function(){$('dlg').close()};
-$('frm').onsubmit=function(e){e.preventDefault();var o=Object.fromEntries(new FormData(this)),moyen=o.moyen;delete o.moyen;var go=this.querySelector('.btn');if(L.demo){alert('Paiement démo : aucun paiement réel n’est effectué.');return}
- go.disabled=true;fetch('checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cur:X.pay(),moyen:moyen,client:o,items:cart.map(function(c){return{p:c.p,v:c.j,q:c.q}})})}).then(function(r){return r.json()}).then(function(r){
+$('frm').onsubmit=function(e){e.preventDefault();var o=Object.fromEntries(new FormData(this)),moyen=o.moyen,coin=o.coin;delete o.moyen;delete o.coin;var go=this.querySelector('.btn');if(L.demo){alert('Paiement démo : aucun paiement réel n’est effectué.');return}
+ go.disabled=true;fetch('checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cur:X.pay(),moyen:moyen,coin:coin,client:o,items:cart.map(function(c){return{p:c.p,v:c.j,q:c.q}})})}).then(function(r){return r.json()}).then(function(r){
  if(r.kind=='redirect')location=r.url;else if(r.kind=='widget'){var s=document.createElement('script');s.src=r.src;s.onload=function(){$('dlg').close();window[r.fn](r.cfg);go.disabled=false};document.head.appendChild(s)}else{alert(r.erreur||'Paiement indisponible');go.disabled=false}}).catch(function(){alert('Erreur réseau');go.disabled=false})};
 document.addEventListener('ldchange',function(){draw();panier();maj()});
-draw();panier();if(L.sel)det(L.sel);})();
+draw();panier();if(L.sel)det(L.sel);});
