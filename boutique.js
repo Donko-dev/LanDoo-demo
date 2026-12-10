@@ -42,7 +42,8 @@ function maj(){var pa=$('frm').pays.value,s=pa?(L.liv[pa]!=null?L.liv[pa]:L.livd
  $('liv').textContent=s==null?'':X.t('livraison')+' : '+X.money(sh,pc)+' - '+X.t('total')+' : '+X.money(it+sh,pc);
  $('conv').textContent=(X.cur=='GBP'||X.cur=='XOF')?'Les prix sont affichés en '+(X.cur=='XOF'?'FCFA':'livres sterling')+' à titre indicatif. Votre paiement est converti automatiquement en '+(pc=='EUR'?'euros':'dollars US')+'.':''}
 $('frm').pays.onchange=maj;
-$('payer').onclick=function(){if(!L.moyens.length){alert('Le paiement sera bientôt disponible.');return}$('moyens').innerHTML='<legend>Moyen de paiement</legend>'+L.moyens.map(function(k,i){return '<label><input type="radio" name="moyen" value="'+k+'"'+(i?'':' checked')+'> '+LB[k]+'</label>'}).join('');$('coin').innerHTML=Object.keys(L.coins||{}).map(function(k){return '<option value="'+k+'">'+esc(L.coins[k])+'</option>'}).join('');cb();maj();$('dlg').showModal()};
+$('payer').onclick=function(){if(!L.moyens.length){alert('Le paiement sera bientôt disponible.');return}$('moyens').innerHTML='<legend>Moyen de paiement</legend>'+L.moyens.map(function(k,i){return '<label><input type="radio" name="moyen" value="'+k+'"'+(i?'':' checked')+'> '+LB[k]+'</label>'}).join('');var ps=$('frm').pays;if(ps.options.length<2)ps.innerHTML='<option value="">Pays</option>'+(L.pays||[]).map(function(p){return '<option value="'+p[0]+'">'+esc(p[1])+'</option>'}).join('');
+ $('coin').innerHTML=Object.keys(L.coins||{}).map(function(k){return '<option value="'+k+'">'+esc(L.coins[k])+'</option>'}).join('');cb();maj();$('dlg').showModal()};
 function cb(){var r=document.querySelector('#frm input[name=moyen]:checked');$('coinbox').hidden=!(r&&r.value=='cryptod')}
 $('moyens').addEventListener('change',cb);
 $('fermer').onclick=function(){$('dlg').close()};
